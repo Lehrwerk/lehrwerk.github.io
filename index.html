@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lehrwerk – Lernende finden für Bau und Handwerk</title>
+    <meta
+      name="description"
+      content="Mehr passende Bewerbungen für eure Lehrstelle. Lehrstellenseite, Content mit euren Lernenden und einfacher Bewerbungsweg – für kleine Bau- und Handwerksbetriebe im Kanton Basel-Landschaft und in der Region Basel."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="bilder/logo-zeichen.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <header class="nav">
+      <div class="container nav__inner">
+        <a href="#top" class="logo">Lehr<span>werk</span></a>
+        <div class="nav__right">
+          <!-- Die wichtigsten Punkte bleiben oben sichtbar, alles andere steckt im Seitenmenü (☰) -->
+          <nav class="nav__links" aria-label="Hauptnavigation">
+            <a href="#loesung">Lösung</a>
+            <a href="#pilot">Pakete</a>
+            <a href="beispiele.html">Beispiele</a>
+            <a href="check.html">Lehrstellen-Check</a>
+          </nav>
+          <a href="termin.html" class="btn btn--small nav__cta">
+            <span class="nav__cta-long">Gespräch vereinbaren</span><span class="nav__cta-short">Termin</span>
+          </a>
+          <button class="nav__toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="drawer">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container hero__inner">
+          <div>
+            <p class="eyebrow">Für Bau- und Handwerksbetriebe im Baselbiet und in der Region Basel</p>
+            <h1>Mehr passende Bewerbungen für eure Lehrstelle.</h1>
+            <p class="lead">
+              Von Gen Z für Gen Z gemacht – ohne Aufwand für euch. Wir bauen eure
+              Lehrstellenseite, machen Content mit euren Lernenden und sorgen für einen
+              Bewerbungsweg, den Jugendliche auch wirklich nutzen.
+            </p>
+            <div class="hero__actions">
+              <a href="termin.html" class="btn">20-Minuten-Gespräch vereinbaren</a>
+              <a href="beispiele.html" class="btn btn--ghost">Beispiele ansehen →</a>
+            </div>
+          </div>
+          <div class="hero__card">
+            <!-- Mini-Vorschau einer Lehrstellenseite: Bild und Knöpfe sind echte Links -->
+            <div class="phone" aria-label="Vorschau einer Lehrstellenseite">
+              <div class="phone__bar"></div>
+              <p class="phone__tag">Lehrstelle 2027</p>
+              <p class="phone__title">Zimmermann/Zimmerin EFZ</p>
+              <a href="beispiel-betrieb.html" class="phone__video">
+                <img src="bilder/holzbau-lernende.svg" alt="Lernende Zimmerin mit Helm und Hammer auf einem Dachstuhl aus Holz" width="448" height="300" />
+                <span class="phone__play">▶ 30 Sek. mit Lernender Lea</span>
+              </a>
+              <a href="beispiel-betrieb.html#schnuppern" class="phone__btn">📅 Schnupperlehre buchen</a>
+              <a href="beispiel-betrieb.html#bewerben" class="phone__btn phone__btn--alt" data-whatsapp>💬 Per WhatsApp bewerben</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Zahlen -->
+      <section class="stats">
+        <div class="container stats__grid">
+          <div class="stat">
+            <p class="stat__num">86'000</p>
+            <p>Lehrstellen boten Unternehmen 2026 an.</p>
+          </div>
+          <div class="stat">
+            <p class="stat__num">88 %</p>
+            <p>davon waren bis August besetzt.</p>
+          </div>
+          <div class="stat stat--accent">
+            <p class="stat__num">1 von 4</p>
+            <p>Lehrstellen im Baugewerbe blieb im Sommer unbesetzt.</p>
+          </div>
+        </div>
+        <p class="container sources">
+          Quellen:
+          <a href="https://www.bfs.admin.ch/de/newnsb/ReR-lJGp9h5y" target="_blank" rel="noopener">BFS</a>,
+          <a
+            href="https://www.swissinfo.ch/ger/die-besten-inhalte-der-srg/11500-offene-stellen-zum-lehrbeginn-wie-kann-das-sein/90252591"
+            target="_blank"
+            rel="noopener"
+            >SRF/swissinfo</a
+          >
+        </p>
+      </section>
+
+      <!-- Problem -->
+      <section id="problem" class="section">
+        <div class="container">
+          <p class="eyebrow">Das Problem</p>
+          <h2>Die Lehrstelle ist ausgeschrieben – aber es meldet sich kaum jemand.</h2>
+          <div class="cards cards--3">
+            <article class="card">
+              <span class="card__icon">📭</span>
+              <h3>Zu wenige oder unpassende Bewerbungen</h3>
+              <p>Ein Inserat auf der Lehrstellenbörse reicht oft nicht mehr. Euer Betrieb bleibt zwischen hunderten Einträgen unsichtbar.</p>
+            </article>
+            <article class="card">
+              <span class="card__icon">⏱️</span>
+              <h3>Keine Zeit für Social Media</h3>
+              <p>Jugendliche sind auf TikTok und Instagram. Aber wer soll im Betrieb neben der Baustelle noch Videos machen?</p>
+            </article>
+            <article class="card">
+              <span class="card__icon">📄</span>
+              <h3>Veraltete Seite, umständliche Bewerbung</h3>
+              <p>Keine eigene Lehrstellenseite, ein PDF-Dossier als einziger Weg – da springen viele ab, bevor sie sich melden.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Lösung -->
+      <section id="loesung" class="section">
+        <div class="container">
+          <p class="eyebrow">Unsere Lösung</p>
+          <h2>Alles fertig geliefert. Ihr bildet aus, wir sorgen für die Bewerbungen.</h2>
+          <div class="cards cards--2">
+            <article class="card">
+              <span class="card__num">01</span>
+              <h3>Eure Lehrstellenseite</h3>
+              <p>Eine moderne Seite für eure Lehrstelle, gemacht fürs Handy: Was ihr macht, wie der Alltag aussieht, was Lernende bei euch bekommen.</p>
+            </article>
+            <article class="card">
+              <span class="card__num">02</span>
+              <h3>Content mit euren Lernenden</h3>
+              <p>Kurze Videos und Fotos aus dem echten Arbeitsalltag – mit euren Lernenden als Botschafter. Wir planen, filmen und schneiden.</p>
+            </article>
+            <article class="card">
+              <span class="card__num">03</span>
+              <h3>Bewerben in 2 Minuten</h3>
+              <p>Kurzformular oder WhatsApp statt Dossier als erster Schritt. So meldet sich auch, wer sonst gezögert hätte.</p>
+            </article>
+            <article class="card">
+              <span class="card__num">04</span>
+              <h3>Schnupperlehre online buchen</h3>
+              <p>Jugendliche wählen direkt einen freien Termin. Ihr bekommt die Anfrage und müsst nicht hin und her telefonieren.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reichweite: So erreichen wir Jugendliche -->
+      <section id="reichweite" class="section">
+        <div class="container">
+          <p class="eyebrow">Reichweite</p>
+          <h2>Und wer sieht das? So erreichen wir Jugendliche.</h2>
+          <p class="lead">
+            Eine gute Seite allein bringt noch keine Bewerbungen. Darum sorgen wir dafür, dass Jugendliche
+            aus eurer Region eure Lehrstelle über mehrere Wege entdecken.
+          </p>
+          <div class="cards cards--2">
+            <article class="card">
+              <span class="card__icon">🔗</span>
+              <h3>Eure Inserate werden stärker</h3>
+              <p>Euer Inserat auf der Lehrstellenbörse bleibt und verlinkt auf eure neue Seite. Wer euch dort findet, sieht Videos statt nur Text und bewirbt sich in 2 Minuten.</p>
+            </article>
+            <article class="card">
+              <span class="card__icon">📲</span>
+              <h3>Eure Lernenden teilen mit</h3>
+              <p>Die Videos zeigen eure Lernenden. Sie teilen sie in ihren Storys und Gruppen – und erreichen so genau die Gleichaltrigen, die eine Lehrstelle suchen.</p>
+            </article>
+            <article class="card">
+              <span class="card__icon">🎬</span>
+              <h3>Unser Kanal für die Region Basel</h3>
+              <p>Wir veröffentlichen die Videos zusätzlich auf unserem eigenen Instagram- und TikTok-Kanal für Lehrstellen in Bau und Handwerk. Jeder neue Betrieb profitiert vom wachsenden Publikum.</p>
+            </article>
+            <article class="card">
+              <span class="card__icon">🏫</span>
+              <h3>Messen, Schulen und Berufsberatung</h3>
+              <p>Ihr bekommt ein Plakat mit QR-Code für Berufsmessen, Schulbesuche und die Berufsberatung. Ein Scan führt direkt zur Schnupperlehre.</p>
+            </article>
+          </div>
+          <p class="note">Auf Wunsch schalten wir zusätzlich kleine Anzeigen auf Instagram und TikTok, nur in eurer Region. Das Werbebudget legt ihr fest.</p>
+        </div>
+      </section>
+
+      <!-- Ablauf -->
+      <section id="ablauf" class="section">
+        <div class="container">
+          <p class="eyebrow">So läuft es ab</p>
+          <h2>In vier Schritten zu mehr Bewerbungen</h2>
+          <ol class="steps">
+            <li>
+              <h3>Kennenlernen</h3>
+              <p>20 Minuten, vor Ort oder am Telefon. Wir hören zu: Welche Lehrstelle, was lief bisher, was hat gefehlt?</p>
+            </li>
+            <li>
+              <h3>Setup</h3>
+              <p>Wir bauen eure Lehrstellenseite, den Bewerbungsweg und die Online-Buchung für Schnupperlehren.</p>
+            </li>
+            <li>
+              <h3>Content</h3>
+              <p>Wir drehen mit euren Lernenden kurze Videos und Posts – laufend, damit ihr sichtbar bleibt.</p>
+            </li>
+            <li>
+              <h3>Messen</h3>
+              <p>Ihr seht, was es bringt: Bewerbungen pro Lehrstelle, Schnupperanfragen und Kosten pro Bewerbung.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Abgrenzung -->
+      <section class="section">
+        <div class="container">
+          <p class="eyebrow">Warum nicht einfach inserieren?</p>
+          <h2>Zwischen Inserat und teurer Agentur fehlte bisher etwas.</h2>
+          <div class="table-wrap">
+            <table class="compare">
+              <thead>
+                <tr>
+                  <th></th>
+                  <th>Lehrstellenbörse</th>
+                  <th>Werbeagentur</th>
+                  <th class="compare__us">Lehrwerk</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Euer Betrieb wird sichtbar</td>
+                  <td>Nur als Inserat</td>
+                  <td>Ja</td>
+                  <td class="compare__us">Ja</td>
+                </tr>
+                <tr>
+                  <td>Content mit euren Lernenden</td>
+                  <td>–</td>
+                  <td>Ja</td>
+                  <td class="compare__us">Ja</td>
+                </tr>
+                <tr>
+                  <td>Für kleine Betriebe bezahlbar</td>
+                  <td>Ja</td>
+                  <td>Meist nicht</td>
+                  <td class="compare__us">Ja, fixe Pakete</td>
+                </tr>
+                <tr>
+                  <td>Aufwand für euch</td>
+                  <td>Mittel</td>
+                  <td>Mittel</td>
+                  <td class="compare__us">Klein</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">Ihr nutzt schon eine Lehrstellenbörse? Gut so. Wir ersetzen sie nicht, sondern sorgen dafür, dass Jugendliche euren Betrieb wirklich kennenlernen wollen.</p>
+        </div>
+      </section>
+
+      <!-- Check-Teaser -->
+      <section class="section section--tight">
+        <div class="container">
+          <div class="check-teaser">
+            <div>
+              <p class="eyebrow">Lehrstellen-Check · 3 Minuten</p>
+              <h2>Wie attraktiv ist eure Lehrstelle für Jugendliche?</h2>
+              <p>12 Fragen, Auswertung in vier Bereichen und ein Massnahmenplan, den ihr gleich umsetzen könnt.</p>
+            </div>
+            <a href="check.html" class="btn">Check starten →</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Wer wir sind -->
+      <section id="team" class="section">
+        <div class="container about">
+          <div>
+            <p class="eyebrow">Wer wir sind</p>
+            <h2>Wir sind 18. Eure Zielgruppe sind wir selbst.</h2>
+            <p>
+              Wir sind Silvan Weitz und Jan Stricker aus Muttenz. Wir wissen, wo Jugendliche suchen, was sie anspricht und
+              warum sie bei einer Bewerbung abspringen. Dieses Wissen setzen wir für Lehrbetriebe
+              in Bau und Handwerk im Baselbiet um – direkt, persönlich und zu Preisen für KMU.
+            </p>
+          </div>
+          <ul class="checklist">
+            <li>Wir kennen die Plattformen, auf denen eure künftigen Lernenden sind</li>
+            <li>Wir arbeiten mit euren Lernenden auf Augenhöhe</li>
+            <li>Wir messen, ob es wirkt: Bewerbungen, Schnupperanfragen, besetzte Lehrstellen</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Pilot / Pakete -->
+      <section id="pilot" class="section">
+        <div class="container">
+          <p class="eyebrow">Pakete &amp; Pilotprogramm</p>
+          <h2>Klare Pakete. Für die ersten drei Betriebe drei Monate kostenlos.</h2>
+          <p class="lead lead--narrow">
+            Wir starten im Januar 2027 und suchen drei Lehrbetriebe aus dem Baselbiet und der Region Basel, die Lehrwerk mit uns testen.
+            Ihr bekommt das Komplett-Paket gratis, wir bekommen euer ehrliches Feedback.
+          </p>
+
+          <div class="pilot-offer">
+            <div class="pilot-offer__text">
+              <p class="pilot-offer__label">Pilotprogramm 2027</p>
+              <h3>Setup und 3 Monate Komplett-Paket gratis</h3>
+              <p>Kein Abo, keine automatische Verlängerung. Nach drei Monaten entscheidet ihr, ob ihr weitermacht.</p>
+              <div class="pilot-plaetze" data-pilot-plaetze>
+                <span class="pilot-plaetze__dots" aria-hidden="true"></span>
+                <span><strong data-pilot-frei>3</strong> von <span data-pilot-total>3</span> Plätzen frei</span>
+              </div>
+            </div>
+            <div class="pilot-offer__wert">
+              <p>Ihr spart</p>
+              <strong>CHF 1'760</strong>
+              <span>Start-Paket CHF 590 + 3 × CHF 390</span>
+              <a href="pilot.html" class="btn">Pilotplatz anfragen</a>
+              <a href="pilot.html#bedingungen" class="pilot-offer__link">Bedingungen ansehen</a>
+            </div>
+          </div>
+
+          <div class="pricing">
+            <article class="price">
+              <p class="price__name">Start</p>
+              <p class="price__betrag"><span>CHF</span> 590 <small>einmalig</small></p>
+              <p class="price__info">Eure Lehrstelle bekommt einen Auftritt, der Jugendliche abholt.</p>
+              <ul class="checklist checklist--dark">
+                <li>Eigene Lehrstellenseite, fürs Handy gemacht</li>
+                <li>Bewerbung per Kurzformular oder WhatsApp</li>
+                <li>Schnupperlehre direkt online buchbar</li>
+                <li>Link und QR-Code für Inserat, Flyer und Fahrzeuge</li>
+              </ul>
+            </article>
+            <article class="price price--hervor">
+              <p class="price__badge">Am häufigsten gewählt</p>
+              <p class="price__name">Standard</p>
+              <p class="price__betrag"><span>CHF</span> 190 <small>pro Monat</small></p>
+              <p class="price__info">Eure Seite bleibt lebendig, mit neuen Einblicken jeden Monat.</p>
+              <ul class="checklist checklist--dark">
+                <li>Alles aus Start</li>
+                <li>2 Kurzvideos pro Monat mit euren Lernenden</li>
+                <li>Seite, Schnuppertermine und Lehrstellen aktuell</li>
+                <li>Automatische Erinnerungen an Bewerbende</li>
+              </ul>
+            </article>
+            <article class="price">
+              <p class="price__name">Komplett</p>
+              <p class="price__betrag"><span>CHF</span> 390 <small>pro Monat</small></p>
+              <p class="price__info">Wir sorgen aktiv dafür, dass Jugendliche eure Lehrstelle sehen.</p>
+              <ul class="checklist checklist--dark">
+                <li>Alles aus Standard</li>
+                <li>4 Videos oder Posts pro Monat auf euren Kanälen</li>
+                <li>Lehrstelle bei Schulen und Berufsberatung im Baselbiet</li>
+                <li>Monatsbericht mit Kennzahlen und persönliche Betreuung</li>
+              </ul>
+            </article>
+          </div>
+          <p class="note">
+            Standard und Komplett setzen das Start-Paket voraus. Alle Preise in CHF, monatlich kündbar,
+            keine versteckten Kosten. Ziel im Pilot: mindestens 5 passende Bewerbungen oder doppelt so viele wie letztes Jahr.
+          </p>
+        </div>
+      </section>
+
+      <!-- Was nach der Anfrage passiert -->
+      <section class="section">
+        <div class="container">
+          <p class="eyebrow">Einfach für euch</p>
+          <h2>Was passiert, wenn ihr einen Termin bucht?</h2>
+          <div class="journey">
+            <div class="journey__step">
+              <span class="journey__icon">📅</span>
+              <h3>Termin wählen</h3>
+              <p>Ihr seht unsere freien Zeiten und bucht mit einem Klick. Video, Telefon oder vor Ort.</p>
+            </div>
+            <div class="journey__step">
+              <span class="journey__icon">✉️</span>
+              <h3>Sofort bestätigt</h3>
+              <p>Kalender-Einladung mit Link und eine Erinnerung 24 Stunden vorher. Nichts geht vergessen.</p>
+            </div>
+            <div class="journey__step">
+              <span class="journey__icon">🤝</span>
+              <h3>Pilot starten</h3>
+              <p>Wenn es passt: kurzer Start-Fragebogen, euer eigener Ordner für Fotos – und los geht's.</p>
+            </div>
+            <div class="journey__step">
+              <span class="journey__icon">🙋</span>
+              <h3>Bewerbungen bekommen</h3>
+              <p>Jede Bewerbung landet sofort bei euch. Am 1. jedes Monats kommt euer Bericht mit allen Zahlen.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kontakt -->
+      <section id="kontakt" class="section">
+        <div class="container"><div class="contact dark-panel">
+          <div>
+            <p class="eyebrow">Kontakt</p>
+            <h2>20 Minuten, die sich lohnen.</h2>
+            <p>
+              Erzählt uns von eurer offenen Lehrstelle. Kein Verkaufsgespräch – wir wollen
+              verstehen, wie es bei euch läuft, und sagen ehrlich, ob wir helfen können.
+            </p>
+            <a href="termin.html" class="btn">Direkt einen Termin wählen</a>
+            <p class="contact__phone">Oder ruft direkt an: <a href="tel:+41788913141">+41 78 891 31 41</a> · <a href="https://wa.me/41788913141" target="_blank" rel="noopener">WhatsApp</a></p>
+            <p class="small">Lieber zuerst eine Nachricht schreiben? Nutzt das Formular.</p>
+          </div>
+          <form id="contact-form" class="form" novalidate>
+            <label>
+              Name
+              <input type="text" name="name" required autocomplete="name" />
+            </label>
+            <label>
+              Betrieb
+              <input type="text" name="betrieb" required autocomplete="organization" />
+            </label>
+            <label>
+              Offene Lehrstelle (Beruf)
+              <input type="text" name="beruf" placeholder="z.B. Zimmermann/Zimmerin EFZ" />
+            </label>
+            <label>
+              Telefon oder E-Mail
+              <input type="text" name="kontakt" required />
+            </label>
+            <label>
+              Nachricht (optional)
+              <textarea name="nachricht" rows="3"></textarea>
+            </label>
+            <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <button type="submit" class="btn">Anfrage senden</button>
+            <p class="form__status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <p><span class="logo">Lehr<span>werk</span></span> – Lernende finden für Bau und Handwerk</p>
+        <p>© <span class="js-year"></span> Silvan &amp; Jan · <a href="tel:+41788913141">+41 78 891 31 41</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="impressum.html">Impressum</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

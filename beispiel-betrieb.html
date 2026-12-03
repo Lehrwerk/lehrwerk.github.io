@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lehrstelle Zimmermann/Zimmerin EFZ – Muster Holzbau (Beispiel von Lehrwerk)</title>
+    <meta name="description" content="Beispiel einer Lehrstellenseite von Lehrwerk: Zimmermann/Zimmerin EFZ bei Muster Holzbau, mit Video, Schnupper-Buchung und Bewerbung in 2 Minuten." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+    <link rel="icon" href="bilder/logo-zeichen.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body class="demo">
+    <!-- Lehrwerk-Leiste: zeigt, dass dies ein Beispiel ist -->
+    <div class="demo-bar" role="region" aria-label="Hinweis: Beispielseite von Lehrwerk">
+      <div class="demo-bar__inner">
+        <a href="beispiele.html" class="demo-bar__zurueck">← <span>Alle Beispiele</span></a>
+        <p class="demo-bar__text"><strong>Beispiel</strong><span> · So könnte eure Seite aussehen, gestaltet nach euren Wünschen.</span></p>
+        <div class="demo-bar__tools">
+          <a href="#fuer-betriebe" class="demo-bar__cta">So eine Seite für euch</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kopfzeile des Betriebs -->
+    <header class="firma-nav">
+      <div class="container firma-nav__inner">
+        <a href="#top" class="firma-logo"><span class="firma-logo__zeichen" aria-hidden="true">M</span>Muster Holzbau</a>
+        <nav class="firma-nav__links" aria-label="Lehrstellenseite">
+          <a href="#lehre">Die Lehre</a>
+          <a href="#alltag">Alltag</a>
+          <a href="#lohn">Lohn</a>
+          <a href="#team">Team</a>
+          <a href="#schnuppern">Schnuppern</a>
+        </nav>
+        <a href="#bewerben" class="btn btn--small">Jetzt bewerben</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Einstieg -->
+      <section class="hero firma-hero">
+        <div class="container firma-hero__inner">
+          <div>
+            <p class="firma-badge"><span class="punkt"></span> 2 Lehrstellen frei · Start August 2027</p>
+            <h1>Zimmermann/<wbr />Zimmerin EFZ. Bau mit uns Häuser aus Holz.</h1>
+            <p class="lead">
+              Bei uns stehst du nicht nur in der Werkstatt, sondern auf dem Dach, wenn ein Haus entsteht.
+              Vier Jahre, ein Team, das dich ernst nimmt, und am Schluss ein Beruf mit Zukunft.
+            </p>
+            <div class="hero__actions">
+              <a href="#schnuppern" class="btn">Schnuppertag wählen</a>
+              <a href="#bewerben" class="btn btn--ghost">In 2 Minuten bewerben</a>
+            </div>
+            <ul class="fakten">
+              <li><strong>4 Jahre</strong><span>Lehrdauer</span></li>
+              <li><strong>1 Tag/Woche</strong><span>Berufsfachschule</span></li>
+              <li><strong>Musterdorf</strong><span>Werkstatt und Baustellen in der Region</span></li>
+            </ul>
+          </div>
+          <div class="firma-hero__bild">
+            <img src="bilder/holzbau-lernende.svg" alt="Lernende Zimmerin mit Helm und Hammer auf einem Dachstuhl aus Holz" width="448" height="300" />
+            <p class="firma-hero__zitat">«Das Dach habe ich mitgebaut.»<span>Lea, 2. Lehrjahr</span></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Video -->
+      <section id="alltag" class="section">
+        <div class="container video-block">
+          <div class="video-block__player">
+            <button type="button" class="video-poster" aria-label="Video von Lea abspielen">
+              <img src="bilder/holzbau-lernende.svg" alt="" width="448" height="300" />
+              <span class="video-poster__play" aria-hidden="true">▶</span>
+              <span class="video-poster__dauer">0:30</span>
+            </button>
+            <p class="video-demo-text" hidden>Hier läuft auf eurer Seite das echte Video mit euren Lernenden.</p>
+          </div>
+          <div>
+            <p class="eyebrow">Ein Tag mit Lea, 2. Lehrjahr</p>
+            <h2>Lea zeigt dir, wie ihr Alltag wirklich aussieht.</h2>
+            <blockquote class="quote">
+              «Am coolsten ist, wenn du nach ein paar Wochen vor einem Haus stehst und weisst:
+              Das Dach habe ich mitgebaut.»
+              <cite>Lea, Lernende Zimmerin</cite>
+            </blockquote>
+            <ul class="stimmen">
+              <li>«Man ist nie allein auf der Baustelle.» <span>Jonas, 3. Lehrjahr</span></li>
+              <li>«Die Werkstatt riecht jeden Tag nach Holz. Das mag ich.» <span>Sara, 1. Lehrjahr</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tätigkeiten -->
+      <section id="lehre" class="section">
+        <div class="container">
+          <p class="eyebrow">Das machst du bei uns</p>
+          <h2>Vom Holzbalken bis zum fertigen Dach.</h2>
+          <div class="cards cards--4 taetigkeiten">
+            <article class="card">
+              <span class="card__icon" aria-hidden="true">🪚</span>
+              <h3>Abbinden in der Werkstatt</h3>
+              <p>Du schneidest, fräst und bereitest Balken vor, von Hand und mit unserer computergesteuerten Abbundanlage.</p>
+            </article>
+            <article class="card">
+              <span class="card__icon" aria-hidden="true">🏗️</span>
+              <h3>Aufrichten auf der Baustelle</h3>
+              <p>Mit Kran und Team stellst du Wände und Dachstühle auf. Gesichert und Schritt für Schritt.</p>
+            </article>
+            <article class="card">
+              <span class="card__icon" aria-hidden="true">🏠</span>
+              <h3>Dächer, Fassaden, Dämmung</h3>
+              <p>Du lernst, wie ein Haus dicht und warm wird, vom Unterdach bis zur fertigen Holzfassade.</p>
+            </article>
+            <article class="card">
+              <span class="card__icon" aria-hidden="true">📐</span>
+              <h3>Pläne lesen und messen</h3>
+              <p>Du verstehst Pläne, rechnest Längen und Winkel aus und merkst, wofür Mathe wirklich gut ist.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tagesablauf -->
+      <section class="section">
+        <div class="container tag">
+          <div>
+            <p class="eyebrow">Ein typischer Tag</p>
+            <h2>So sieht ein Baustellentag aus.</h2>
+            <p class="lead">Kein Tag ist gleich. Aber so ungefähr läuft es, wenn wir ein Dach aufrichten.</p>
+          </div>
+          <ol class="tag__liste">
+            <li><time>06:45</time><div><strong>Treffpunkt Werkstatt</strong><p>Kurze Besprechung, Material laden, ab auf die Baustelle.</p></div></li>
+            <li><time>07:30</time><div><strong>Aufrichten</strong><p>Der Kran hebt die Balken, du hilfst beim Einpassen und Verschrauben.</p></div></li>
+            <li><time>09:00</time><div><strong>Znüni</strong><p>Pause mit dem ganzen Team.</p></div></li>
+            <li><time>12:00</time><div><strong>Mittag</strong><p>Eine Stunde Pause, oft gemeinsam.</p></div></li>
+            <li><time>13:00</time><div><strong>Sparren und Unterdach</strong><p>Das Dach nimmt Form an. Du siehst am Abend, was du geschafft hast.</p></div></li>
+            <li><time>16:45</time><div><strong>Feierabend</strong><p>Werkzeug versorgen, zurück zur Werkstatt.</p></div></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Passt das zu dir? -->
+      <section class="section">
+        <div class="container passt">
+          <div>
+            <p class="eyebrow">Passt das zu dir?</p>
+            <h2>Finde es in 20 Sekunden heraus.</h2>
+            <p class="lead">Tippe an, was auf dich zutrifft. Du musst nicht alles können, das lernst du bei uns.</p>
+          </div>
+          <div class="passt__box">
+            <div class="passt__optionen" id="passt-optionen">
+              <button type="button" aria-pressed="false">Ich arbeite gern draussen</button>
+              <button type="button" aria-pressed="false">Ich packe gern mit an</button>
+              <button type="button" aria-pressed="false">Höhe macht mir nichts aus</button>
+              <button type="button" aria-pressed="false">Ich mag Holz und Handwerk</button>
+              <button type="button" aria-pressed="false">Ich arbeite gern im Team</button>
+              <button type="button" aria-pressed="false">Ich sehe gern, was ich gebaut habe</button>
+            </div>
+            <p class="passt__ergebnis" id="passt-ergebnis" aria-live="polite">Tippe auf die Punkte, die zu dir passen.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Lehrjahre und Lohn -->
+      <section id="lohn" class="section">
+        <div class="container">
+          <p class="eyebrow">Deine Lehre Jahr für Jahr</p>
+          <h2>Was du lernst und was du verdienst.</h2>
+          <div class="jahre">
+            <article><p class="jahre__jahr">1. Lehrjahr</p><p class="jahre__lohn">CHF 814<small>pro Monat</small></p><p>Werkzeuge, Holzarten, erste Verbindungen. Viel in der Werkstatt, immer mit Begleitung.</p></article>
+            <article><p class="jahre__jahr">2. Lehrjahr</p><p class="jahre__lohn">CHF 1'061<small>pro Monat</small></p><p>Mehr Baustelle: Aufrichten, Dächer und Wände. Du übernimmst erste eigene Aufgaben.</p></article>
+            <article><p class="jahre__jahr">3. Lehrjahr</p><p class="jahre__lohn">CHF 1'440<small>pro Monat</small></p><p>Fassaden, Dämmung, Maschinen. Du arbeitest immer selbständiger im Team.</p></article>
+            <article><p class="jahre__jahr">4. Lehrjahr</p><p class="jahre__lohn">CHF 1'838<small>pro Monat</small></p><p>Vorbereitung auf die Abschlussprüfung und eigene kleine Projekte.</p></article>
+          </div>
+          <p class="small">Pro Monat, plus 13. Monatslohn. Richtwerte gemäss Lohnempfehlung für Zimmermann/Zimmerin EFZ (Quelle: berufsberatung.ch). Auf eurer Seite stehen eure eigenen Löhne.</p>
+        </div>
+      </section>
+
+      <!-- Angebot -->
+      <section class="section">
+        <div class="container">
+          <p class="eyebrow">Was wir dir bieten</p>
+          <h2>Mehr als nur ein Lehrvertrag.</h2>
+          <div class="cards cards--3 vorteile">
+            <article class="card"><h3>Eigene Arbeitskleider und Werkzeug</h3><p>Du bekommst alles, was du brauchst, vom Helm bis zum eigenen Werkzeugkoffer.</p></article>
+            <article class="card"><h3>Fester Lehrmeister</h3><p>Marco begleitet dich durch alle vier Jahre und hat immer ein offenes Ohr.</p></article>
+            <article class="card"><h3>Unterstützung in der Schule</h3><p>Wir helfen bei den Prüfungen und bezahlen dir Schulmaterial und Fahrkosten.</p></article>
+            <article class="card"><h3>Lehrlingsausflug</h3><p>Einmal im Jahr unternehmen alle Lernenden zusammen etwas.</p></article>
+            <article class="card"><h3>Berufsmatur möglich</h3><p>Willst du die BMS machen? Wir unterstützen dich dabei.</p></article>
+            <article class="card"><h3>Gute Chancen nach der Lehre</h3><p>Die meisten unserer Lernenden bleiben nach der Lehre bei uns.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Karriere -->
+      <section class="section">
+        <div class="container karriere">
+          <div>
+            <p class="eyebrow">Nach der Lehre</p>
+            <h2>Die Lehre ist erst der Anfang.</h2>
+            <p class="lead">Holzbau ist gefragt. Mit dem EFZ stehen dir viele Wege offen.</p>
+          </div>
+          <ol class="karriere__weg">
+            <li>Zimmermann/Zimmerin EFZ</li>
+            <li>Vorarbeiter/in Holzbau</li>
+            <li>Holzbau-Polier/in</li>
+            <li>Holzbau-Meister/in oder Holzbautechniker/in HF</li>
+            <li>Studium Holztechnik an einer Fachhochschule</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Team / Ansprechperson -->
+      <section id="team" class="section">
+        <div class="container kontaktperson">
+          <div class="kontaktperson__bild" aria-hidden="true">MM</div>
+          <div>
+            <p class="eyebrow">Dein Ansprechpartner</p>
+            <h2>Hoi, ich bin Marco.</h2>
+            <p>Ich bin Berufsbildner bei Muster Holzbau und selbst Zimmermann. Wenn du Fragen hast, schreib mir einfach. Es gibt keine dummen Fragen.</p>
+            <div class="kontaktperson__wege">
+              <a href="#" class="btn btn--whatsapp" data-whatsapp>WhatsApp an Marco</a>
+              <a href="tel:+41790000000" class="btn btn--ghost">079 000 00 00</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Schnuppern -->
+      <section id="schnuppern" class="section">
+        <div class="container schnuppern">
+          <div>
+            <p class="eyebrow">Schnupperlehre</p>
+            <h2>Komm einen Tag vorbei.</h2>
+            <p>Wähle einen freien Termin. Danach füllst du unten kurz deine Angaben aus, und wir bestätigen dir den Tag.</p>
+            <div class="slots" id="slots"></div>
+            <p class="form__status" id="slot-status" role="status" aria-live="polite"></p>
+          </div>
+          <div class="schnuppern__info">
+            <h3>Das erwartet dich</h3>
+            <ul class="checklist checklist--dark">
+              <li>Ein Tag in der Werkstatt oder auf der Baustelle</li>
+              <li>Eine eigene kleine Aufgabe, die du mitnehmen darfst</li>
+              <li>Zum Schluss ein kurzes Gespräch mit Marco</li>
+            </ul>
+            <h3>Mitbringen</h3>
+            <p>Feste Schuhe und Kleider, die schmutzig werden dürfen. Helm und Handschuhe bekommst du von uns.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bewerben -->
+      <section id="bewerben" class="section">
+        <div class="container">
+          <div class="bewerben dark-panel">
+            <div>
+              <p class="eyebrow">Bewerben</p>
+              <h2>In 2 Minuten bewerben. Ohne Dossier.</h2>
+              <p>Für den ersten Schritt reicht das hier. Dein Dossier brauchen wir erst nach dem Schnuppern. Wir melden uns innerhalb von zwei Tagen.</p>
+              <p class="or">Lieber schreiben?</p>
+              <a class="btn btn--whatsapp" href="#" id="whatsapp-btn">Per WhatsApp bewerben</a>
+            </div>
+            <form id="apply-form" class="form" data-kunde="muster-holzbau" novalidate>
+              <label>Vorname und Name <input type="text" name="name" required autocomplete="name" /></label>
+              <div class="form__row">
+                <label>Alter <input type="number" name="alter" min="13" max="30" required /></label>
+                <label>Handynummer <input type="tel" name="telefon" required autocomplete="tel" /></label>
+              </div>
+              <label>E-Mail (optional, für die Bestätigung) <input type="email" name="email" autocomplete="email" /></label>
+              <label>Schule und Klasse <input type="text" name="schule" placeholder="z.B. Sek A, 3. Klasse" /></label>
+              <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <button type="submit" class="btn">Bewerbung senden</button>
+              <p class="form__status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Fragen und Eltern -->
+      <section class="section">
+        <div class="container fragen">
+          <div>
+            <p class="eyebrow">Fragen</p>
+            <h2>Gut zu wissen.</h2>
+            <details>
+              <summary>Brauche ich gute Noten?</summary>
+              <p>Noten sind nicht alles. Wichtiger ist uns, dass du motiviert bist und gern anpackst. Am Schnuppertag merken wir beide, ob es passt.</p>
+            </details>
+            <details>
+              <summary>Muss ich schwindelfrei sein?</summary>
+              <p>Du solltest keine grosse Höhenangst haben. Auf dem Dach bist du immer gesichert, und am Anfang arbeitest du vor allem in der Werkstatt.</p>
+            </details>
+            <details>
+              <summary>Ist der Beruf auch etwas für Frauen?</summary>
+              <p>Klar. Lea ist der beste Beweis. Wir freuen uns über jede Bewerbung.</p>
+            </details>
+            <details>
+              <summary>Wie komme ich zur Werkstatt?</summary>
+              <p>Die Werkstatt ist fünf Minuten vom Bahnhof Musterdorf entfernt. Auf die Baustelle fahren wir gemeinsam.</p>
+            </details>
+          </div>
+          <aside class="eltern">
+            <p class="eyebrow">Für Eltern</p>
+            <h3>Eine sichere Wahl mit Zukunft.</h3>
+            <ul class="checklist checklist--dark">
+              <li>Feste Begleitung durch einen ausgebildeten Berufsbildner</li>
+              <li>Sicherheit auf der Baustelle hat bei uns Vorrang</li>
+              <li>Anerkannter Abschluss mit vielen Weiterbildungen</li>
+              <li>Sie sind am Schnuppertag herzlich willkommen</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Für Lehrbetriebe: so bekommt ihr das auch -->
+      <section id="fuer-betriebe" class="section fuer-betriebe">
+        <div class="container">
+          <div class="lw-panel">
+            <p class="lw-panel__marke">Lehr<span>werk</span> · Für Lehrbetriebe</p>
+            <h2>Gefällt euch das? So eine Seite bauen wir für eure Lehrstelle.</h2>
+            <p class="lead">
+              Das ist nur ein Beispiel. Eure Seite sieht aus wie euer Betrieb, mit euren Lernenden,
+              euren Baustellen und euren Worten.
+            </p>
+
+            <div class="lw-panel__grid">
+              <div>
+                <h3>Wir gestalten eure Seite so, wie ihr sie wollt</h3>
+                <p class="lw-panel__text">Dieses Beispiel ist nur ein Vorschlag. Auf Anfrage passen wir Design, Aufbau und Inhalte ganz an euren Betrieb an, zum Beispiel:</p>
+                <ul class="checklist">
+                  <li>Logo, Farben und Schrift wie bei eurem Betrieb</li>
+                  <li>Texte, Tonalität und Du oder Sie</li>
+                  <li>Abschnitte weglassen oder neue ergänzen</li>
+                  <li>Mehrere Berufe auf einer Seite</li>
+                  <li>Lohn zeigen oder nicht, ganz wie ihr wollt</li>
+                  <li>Eigene Adresse, z.B. lehre.euer-betrieb.ch</li>
+                </ul>
+                <p class="lw-panel__hinweis">Ihr habt eigene Ideen oder Wünsche? Sagt es uns, wir setzen es um. Auch später ändern wir jederzeit, was ihr anders haben wollt.</p>
+              </div>
+              <div>
+                <h3>So kommt ihr zu eurer Seite</h3>
+                <ol class="lw-schritte">
+                  <li><strong>20-Minuten-Gespräch</strong> Wir hören zu und zeigen euch, was für euren Beruf passt.</li>
+                  <li><strong>Drehtermin bei euch</strong> Rund zwei Stunden mit euren Lernenden. Wir bringen alles mit.</li>
+                  <li><strong>Eure Seite ist online</strong> Ihr gebt alles frei, bevor es live geht.</li>
+                </ol>
+                <div class="lw-panel__aktionen">
+                  <a href="pilot.html" class="btn">Pilotplatz anfragen</a>
+                  <a href="termin.html" class="btn btn--ghost">Gespräch vereinbaren</a>
+                </div>
+                <p class="lw-panel__pilot"><span class="pilot-plaetze" data-pilot-plaetze><span class="pilot-plaetze__dots" aria-hidden="true"></span><span><strong data-pilot-frei>3</strong> von <span data-pilot-total>3</span> Gratis-Pilotplätzen frei</span></span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="firma-footer">
+      <div class="container firma-footer__inner">
+        <p><strong>Muster Holzbau AG</strong> · Werkstattweg 1 · 1234 Musterdorf (erfundener Betrieb)</p>
+        <p>Lehrstellenseite von <a href="index.html" class="logo">Lehr<span>werk</span></a></p>
+      </div>
+    </footer>
+
+    <!-- Auf dem Handy immer erreichbar -->
+    <nav class="handy-leiste" aria-label="Schnell bewerben">
+      <a href="#schnuppern">📅 Schnuppern</a>
+      <a href="#bewerben" class="handy-leiste__haupt">Bewerben</a>
+      <a href="#" data-whatsapp>💬 WhatsApp</a>
+    </nav>
+  </body>
+</html>

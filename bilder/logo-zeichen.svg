@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Lehrwerk">
+  <!-- Zimmermannswinkel in Form eines L -->
+  <rect width="32" height="32" rx="8" fill="#f28c28"/>
+  <path d="M9 6.5V25h16.5V20H14V6.5Z" fill="#1d1f22"/>
+  <g stroke="#f28c28" stroke-width="1.6" stroke-linecap="round">
+    <path d="M11.2 10h1.4M11.2 13.5h1.4M11.2 17h1.4"/>
+    <path d="M17.5 22.6v-1.2M21 22.6v-1.2"/>
+  </g>
+</svg>

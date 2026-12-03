@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gespräch vereinbaren – Lehrwerk</title>
+    <meta name="description" content="Wählt einen Termin für ein 20-minütiges Kennenlerngespräch mit Lehrwerk." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+    <link rel="icon" href="bilder/logo-zeichen.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="container nav__inner">
+        <a href="index.html" class="logo">Lehr<span>werk</span></a>
+        <div class="nav__right">
+          <a href="index.html" class="back-link">← Zur Startseite</a>
+          <button class="nav__toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="drawer">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="section">
+      <!-- Buchung -->
+      <div id="buchung" class="container booking">
+        <div>
+          <p class="eyebrow">Kennenlerngespräch · 20 Minuten · kostenlos</p>
+          <h1 class="h1--small">Wählt einen Termin, der euch passt.</h1>
+
+          <h2 class="step-title"><span>1</span> Wie wollt ihr reden?</h2>
+          <div class="formats">
+            <label class="format">
+              <input type="radio" name="format" value="video" checked />
+              <span>🎥 <strong>Video-Call</strong><small>Link kommt per Mail</small></span>
+            </label>
+            <label class="format">
+              <input type="radio" name="format" value="telefon" />
+              <span>📞 <strong>Telefon</strong><small>Wir rufen euch an</small></span>
+            </label>
+            <label class="format">
+              <input type="radio" name="format" value="vorort" />
+              <span>🏗️ <strong>Vor Ort</strong><small>Wir kommen vorbei</small></span>
+            </label>
+          </div>
+
+          <h2 class="step-title"><span>2</span> Wann passt es?</h2>
+          <div id="slot-list" class="slot-list">
+            <p class="loading">Freie Termine werden geladen …</p>
+          </div>
+
+          <form id="booking-form" class="form form--light" hidden novalidate>
+            <h2 class="step-title"><span>3</span> Wer seid ihr?</h2>
+            <p id="slot-auswahl" class="chosen"></p>
+            <div class="form__row">
+              <label>Euer Name * <input type="text" name="name" required autocomplete="name" /></label>
+              <label>Betrieb * <input type="text" name="betrieb" required autocomplete="organization" /></label>
+            </div>
+            <div class="form__row">
+              <label>E-Mail * <input type="email" name="email" required autocomplete="email" /></label>
+              <label>Telefon <input type="tel" name="telefon" autocomplete="tel" /></label>
+            </div>
+            <label>Offene Lehrstelle (Beruf) <input type="text" name="beruf" placeholder="z.B. Maurer/in EFZ" /></label>
+            <label>Was sollen wir vorher wissen? <textarea name="nachricht" rows="3"></textarea></label>
+            <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <button type="submit" class="btn">Termin verbindlich buchen</button>
+            <p class="form__status" role="status" aria-live="polite"></p>
+            <p class="small">Mit dem Buchen akzeptiert ihr unsere <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+          </form>
+        </div>
+
+        <aside class="booking__aside">
+          <h3>Was euch erwartet</h3>
+          <ul class="checklist checklist--dark">
+            <li>Wir hören zu: Wie lief eure letzte Lehrstellensuche?</li>
+            <li>Ihr bekommt ehrliches Feedback aus Sicht von Jugendlichen</li>
+            <li>Kein Verkaufsgespräch und keine Verpflichtung</li>
+          </ul>
+          <p class="small">Lieber anrufen? <a href="tel:+41788913141">+41 78 891 31 41</a></p>
+          <p class="small">Noch unsicher? Macht zuerst den <a href="check.html">Lehrstellen-Check</a> (3 Minuten).</p>
+        </aside>
+      </div>
+
+      <!-- Bestätigung -->
+      <div id="bestaetigung" class="container container--narrow confirm" hidden>
+        <div class="confirm__icon">✓</div>
+        <h1 class="h1--small">Termin gebucht!</h1>
+        <div class="confirm__box">
+          <p><span>Wann</span><strong id="bestaetigung-wann"></strong></p>
+          <p><span>Wie</span><strong id="bestaetigung-format"></strong></p>
+          <p><span>Mit</span><strong id="bestaetigung-person"></strong></p>
+        </div>
+        <a id="ics-link" class="btn" download="lehrwerk-termin.ics">📅 In meinen Kalender eintragen</a>
+
+        <h2 class="step-title">Was jetzt automatisch passiert</h2>
+        <ol class="timeline">
+          <li><strong>Jetzt</strong> Bestätigung und Kalender-Einladung an <span id="bestaetigung-email"></span></li>
+          <li><strong>24 Stunden vorher</strong> Kurze Erinnerung per E-Mail</li>
+          <li><strong>Gespräch</strong> 20 Minuten, ihr erzählt, wir hören zu</li>
+          <li><strong>Danach</strong> Danke-Mail und, wenn ihr wollt, Infos zum Pilot</li>
+        </ol>
+        <p><a href="index.html">← Zurück zur Startseite</a></p>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <p>© <span class="js-year"></span> Lehrwerk</p>
+        <p><a href="datenschutz.html">Datenschutz</a> · <a href="impressum.html">Impressum</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

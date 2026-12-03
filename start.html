@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Start-Fragebogen – Lehrwerk</title>
+    <meta name="robots" content="noindex" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+    <link rel="icon" href="bilder/logo-zeichen.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="container nav__inner">
+        <a href="index.html" class="logo">Lehr<span>werk</span></a>
+      </div>
+    </header>
+
+    <main class="section">
+      <div class="container container--narrow">
+        <p class="eyebrow">Pilot · Start-Fragebogen · 5 Minuten</p>
+        <h1 id="start-titel" class="h1--small">Willkommen im Pilot!</h1>
+        <p class="lead">Mit diesen Angaben bauen wir eure Lehrstellenseite und planen den ersten Dreh. Danach läuft alles automatisch.</p>
+
+        <form id="start-form" class="form form--light" novalidate>
+          <input type="hidden" name="kunde" />
+          <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+          <fieldset>
+            <legend>1 · Euer Betrieb</legend>
+            <div class="form__row">
+              <label>Betrieb * <input type="text" name="betrieb" required /></label>
+              <label>Kontaktperson * <input type="text" name="kontaktperson" required /></label>
+            </div>
+            <div class="form__row">
+              <label>E-Mail für Bewerbungen * <input type="email" name="email" required /></label>
+              <label>Telefon <input type="tel" name="telefon" /></label>
+            </div>
+            <label>WhatsApp-Nummer für Bewerbungen (optional) <input type="tel" name="whatsapp" placeholder="+41 79 …" /></label>
+          </fieldset>
+
+          <fieldset>
+            <legend>2 · Eure Lehrstelle</legend>
+            <div class="form__row">
+              <label>Beruf(e) * <input type="text" name="berufe" required placeholder="z.B. Zimmermann/Zimmerin EFZ" /></label>
+              <label>Lehrbeginn <input type="text" name="lehrbeginn" placeholder="August 2027" /></label>
+            </div>
+            <label>Was macht euren Betrieb besonders? (3 Dinge) <textarea name="besonderheiten" rows="3" placeholder="z.B. eigene Holzbauhalle, Team-Znüni jeden Freitag, Lernende dürfen früh auf die Baustelle"></textarea></label>
+          </fieldset>
+
+          <fieldset>
+            <legend>3 · Eure Lernenden als Botschafter</legend>
+            <label>Wer würde bei Videos mitmachen? (Vorname, Lehrjahr) <textarea name="lernende" rows="2" placeholder="z.B. Lea, 2. Lehrjahr; Tim, 3. Lehrjahr"></textarea></label>
+            <label>Wunsch für den ersten Drehtag <input type="text" name="drehtermin" placeholder="z.B. ein Dienstag im Januar auf der Baustelle" /></label>
+            <label class="check">
+              <input type="checkbox" name="einverstaendnis" value="ja" required />
+              <span>Die Lernenden machen freiwillig mit. Bei Minderjährigen holen wir mit Lehrwerk das Einverständnis der Eltern ein. *</span>
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>4 · Schnupperlehren</legend>
+            <p class="small">An welchen Tagen können Jugendliche bei euch schnuppern?</p>
+            <div class="chips">
+              <label><input type="checkbox" name="schnuppertage" value="Mo" /><span>Mo</span></label>
+              <label><input type="checkbox" name="schnuppertage" value="Di" /><span>Di</span></label>
+              <label><input type="checkbox" name="schnuppertage" value="Mi" /><span>Mi</span></label>
+              <label><input type="checkbox" name="schnuppertage" value="Do" /><span>Do</span></label>
+              <label><input type="checkbox" name="schnuppertage" value="Fr" /><span>Fr</span></label>
+            </div>
+          </fieldset>
+
+          <button type="submit" class="btn">Absenden und loslegen 🚀</button>
+          <p class="form__status" role="status" aria-live="polite"></p>
+        </form>
+
+        <div id="start-fertig" class="confirm" hidden>
+          <div class="confirm__icon">🚀</div>
+          <h2>Danke, es geht los!</h2>
+          <p>Ihr bekommt gleich eine Willkommens-Mail mit dem Link zu eurem Ordner für Fotos und Logo.</p>
+          <ol class="timeline">
+            <li><strong>Heute</strong> Logo und ein paar Fotos in euren Ordner hochladen</li>
+            <li><strong>Diese Woche</strong> Wir bestätigen den Drehtermin</li>
+            <li><strong>In 2 Wochen</strong> Eure Lehrstellenseite ist online</li>
+            <li><strong>Jeden Monat</strong> Bericht mit Bewerbungen und Schnupper-Anfragen</li>
+          </ol>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <p>© <span class="js-year"></span> Lehrwerk</p>
+        <p><a href="datenschutz.html">Datenschutz</a> · <a href="impressum.html">Impressum</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

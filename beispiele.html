@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Beispiele – Lehrwerk</title>
+    <meta name="description" content="So sehen Lehrstellenseiten von Lehrwerk aus: Beispiele für Bau- und Handwerksberufe zum Durchklicken." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+    <link rel="icon" href="bilder/logo-zeichen.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="container nav__inner">
+        <a href="index.html" class="logo">Lehr<span>werk</span></a>
+        <div class="nav__right">
+          <a href="index.html" class="back-link">← Zur Startseite</a>
+          <button class="nav__toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="drawer">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="section beispiele">
+      <div class="container">
+        <p class="eyebrow">Beispiele</p>
+        <h1 class="h1--small">So sieht eine Lehrstellenseite von Lehrwerk aus.</h1>
+        <p class="lead">
+          Jeder Betrieb bekommt eine eigene Seite für seine Lehrstelle. Klickt euch durch das Beispiel:
+          Termine für die Schnupperlehre wählen und die Kurzbewerbung funktionieren wie auf einer echten Seite.
+        </p>
+
+        <div class="beispiel-grid">
+          <a href="beispiel-betrieb.html" class="beispiel">
+            <div class="beispiel__bild">
+              <img src="bilder/holzbau-lernende.svg" alt="" width="448" height="300" />
+              <span class="beispiel__status">Zum Ausprobieren</span>
+            </div>
+            <div class="beispiel__body">
+              <p class="beispiel__betrieb">Muster Holzbau · erfundener Betrieb</p>
+              <h2>Zimmermann/Zimmerin EFZ</h2>
+              <ul class="beispiel__tags">
+                <li>Video mit Lernender</li><li>Schnupper-Termine online</li><li>Bewerben per WhatsApp</li>
+              </ul>
+              <span class="beispiel__link">Beispiel ansehen →</span>
+            </div>
+          </a>
+
+          <div class="beispiel beispiel--bald">
+            <div class="beispiel__bild beispiel__bild--leer"><span>Maurer/in</span></div>
+            <div class="beispiel__body">
+              <p class="beispiel__betrieb">In Vorbereitung</p>
+              <h2>Maurer/Maurerin EFZ</h2>
+              <p class="small">Folgt mit unserem ersten Pilotbetrieb.</p>
+            </div>
+          </div>
+
+          <div class="beispiel beispiel--bald">
+            <div class="beispiel__bild beispiel__bild--leer"><span>Elektro</span></div>
+            <div class="beispiel__body">
+              <p class="beispiel__betrieb">In Vorbereitung</p>
+              <h2>Elektroinstallateur/in EFZ</h2>
+              <p class="small">Folgt mit unserem ersten Pilotbetrieb.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="beispiel-inhalt">
+          <h2>Das steckt in jeder Lehrstellenseite</h2>
+          <ul class="checklist">
+            <li>Kurzes Video aus eurem Alltag, erzählt von euren Lernenden</li>
+            <li>Alles Wichtige zur Lehre auf einen Blick, auch auf dem Handy</li>
+            <li>Schnuppertage, die Jugendliche selbst online buchen</li>
+            <li>Bewerbung in 2 Minuten per Kurzformular oder WhatsApp</li>
+            <li>Ein Link für Inserat, Social Media, Schulen und QR-Codes</li>
+          </ul>
+        </div>
+
+        <div class="cta-box">
+          <div>
+            <h2>So eine Seite für eure Lehrstelle?</h2>
+            <p>In 20 Minuten zeigen wir euch, wie das für euren Beruf aussieht. Kostenlos und unverbindlich.</p>
+          </div>
+          <a href="termin.html" class="btn">Gespräch vereinbaren</a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <p>© <span class="js-year"></span> Lehrwerk</p>
+        <p><a href="datenschutz.html">Datenschutz</a> · <a href="impressum.html">Impressum</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

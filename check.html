@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lehrstellen-Check – Lehrwerk</title>
+    <meta name="description" content="12 Fragen, rund 3 Minuten: Wie gut erreicht eure Lehrstelle die richtigen Jugendlichen? Mit Auswertung in vier Bereichen und konkretem Massnahmenplan." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+    <link rel="icon" href="bilder/logo-zeichen.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="container nav__inner">
+        <a href="index.html" class="logo">Lehr<span>werk</span></a>
+        <div class="nav__right">
+          <a href="index.html" class="back-link">← Zur Startseite</a>
+          <button class="nav__toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="drawer">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="section check">
+      <div class="container">
+        <!-- Einstieg -->
+        <section id="check-intro" class="check-intro">
+          <div>
+            <p class="eyebrow">Lehrstellen-Check für Lehrbetriebe</p>
+            <h1>Wie gut erreicht eure Lehrstelle die richtigen Jugendlichen?</h1>
+            <p class="lead">
+              12 Fragen zu den vier Bereichen, die bei der Lehrstellensuche entscheiden. Danach seht ihr,
+              wo ihr steht, und bekommt einen Massnahmenplan, den ihr sofort umsetzen könnt.
+            </p>
+            <ul class="check-meta">
+              <li><strong>3 Minuten</strong><span>12 kurze Fragen</span></li>
+              <li><strong>Sofort</strong><span>Auswertung im Browser</span></li>
+              <li><strong>Anonym</strong><span>ohne Anmeldung</span></li>
+            </ul>
+            <button id="check-start" type="button" class="btn">Check starten</button>
+            <p class="check-quelle">
+              Rund jede vierte Lehrstelle auf dem Bau bleibt unbesetzt. <span>Quelle: SRF / swissinfo.ch</span>
+            </p>
+          </div>
+
+          <ol class="check-areas" aria-label="Was geprüft wird">
+            <li>
+              <span class="check-areas__nr">01</span>
+              <div><strong>Sichtbarkeit</strong><p>Finden euch Jugendliche überhaupt?</p></div>
+            </li>
+            <li>
+              <span class="check-areas__nr">02</span>
+              <div><strong>Auftritt</strong><p>Macht eure Lehrstelle Lust, sich zu melden?</p></div>
+            </li>
+            <li>
+              <span class="check-areas__nr">03</span>
+              <div><strong>Bewerbung</strong><p>Wie leicht ist der erste Schritt?</p></div>
+            </li>
+            <li>
+              <span class="check-areas__nr">04</span>
+              <div><strong>Ablauf</strong><p>Wie schnell und persönlich reagiert ihr?</p></div>
+            </li>
+          </ol>
+        </section>
+
+        <!-- Fragen -->
+        <section id="quiz" class="quiz" hidden>
+          <div class="quiz__steps" id="quiz-steps" aria-hidden="true"></div>
+          <div class="quiz__card">
+            <div class="quiz__meta">
+              <span id="quiz-bereich" class="quiz__bereich"></span>
+              <span id="quiz-nummer" class="quiz__nummer"></span>
+            </div>
+            <h2 id="quiz-frage" class="quiz__frage" tabindex="-1"></h2>
+            <p id="quiz-hinweis" class="quiz__hinweis"></p>
+            <div id="quiz-optionen" class="options" role="group" aria-labelledby="quiz-frage"></div>
+          </div>
+          <div class="quiz__nav">
+            <button id="quiz-zurueck" type="button" class="link-btn">← Vorherige Frage</button>
+            <span class="quiz__tasten">Tipp: Antworten mit den Tasten 1 bis 4 wählen</span>
+          </div>
+        </section>
+
+        <!-- Ergebnis -->
+        <section id="quiz-ergebnis" class="report" hidden>
+          <div class="report__head">
+            <div id="score" class="score" role="img">
+              <span><strong id="score-zahl">0</strong><small>von 100</small></span>
+            </div>
+            <div>
+              <p class="eyebrow">Euer Ergebnis</p>
+              <h1 id="score-stufe" class="h1--small"></h1>
+              <p id="score-text" class="lead"></p>
+            </div>
+          </div>
+
+          <h2 class="report__title">Ergebnis nach Bereichen</h2>
+          <div id="bereiche" class="bereiche"></div>
+
+          <h2 class="report__title">Eure wichtigsten Hebel</h2>
+          <p class="report__intro">Sortiert nach Wirkung: Damit gewinnt ihr am meisten zusätzliche Bewerbungen.</p>
+          <ol id="hebel" class="hebel"></ol>
+
+          <div id="staerken-box" class="staerken">
+            <h2 class="report__title">Das macht ihr schon gut</h2>
+            <ul id="staerken"></ul>
+          </div>
+
+          <details class="antworten">
+            <summary>Eure Antworten im Überblick</summary>
+            <ol id="antworten-liste"></ol>
+          </details>
+
+          <div class="report__actions">
+            <button id="check-drucken" type="button" class="btn btn--ghost">Ergebnis drucken oder als PDF speichern</button>
+            <button id="check-neu" type="button" class="link-btn">Check neu starten</button>
+          </div>
+
+          <div class="cta-box">
+            <div>
+              <h2>Wir setzen das für euch um.</h2>
+              <p>In 20 Minuten gehen wir euer Ergebnis gemeinsam durch und zeigen, was es für eure Lehrstelle konkret bedeutet. Kostenlos und unverbindlich.</p>
+            </div>
+            <a href="termin.html" class="btn">Gespräch vereinbaren</a>
+          </div>
+
+          <form id="check-form" class="form form--light check-form" novalidate>
+            <h3>Ergebnis und Massnahmenplan per E-Mail</h3>
+            <p class="small">Praktisch zum Weiterleiten an die Geschäftsleitung oder den Berufsbildner.</p>
+            <div class="form__row">
+              <label>Name <input type="text" name="name" autocomplete="name" /></label>
+              <label>Betrieb <input type="text" name="betrieb" autocomplete="organization" /></label>
+            </div>
+            <label>E-Mail * <input type="email" name="email" required autocomplete="email" /></label>
+            <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <button type="submit" class="btn">Ergebnis zuschicken</button>
+            <p class="form__status" role="status" aria-live="polite"></p>
+            <p class="small">Wir schicken euch nur das Ergebnis, keinen Newsletter. <a href="datenschutz.html">Datenschutz</a></p>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <p>© <span class="js-year"></span> Lehrwerk</p>
+        <p><a href="datenschutz.html">Datenschutz</a> · <a href="impressum.html">Impressum</a></p>
+      </div>
+    </footer>
+  </body>
+</html>
