@@ -4,7 +4,7 @@
 const CONFIG = {
   // URL der Google-Apps-Script-Web-App. Leer = Demo-Modus (nichts wird verschickt).
   SCRIPT_URL: "",
-  WHATSAPP_NUMMER: "41790000000", // Beispielseite: Nummer des Betriebs, ohne + und Leerzeichen
+  WHATSAPP_NUMMER: "41788913141", // Beispiel-Knöpfe gehen an Lehrwerk, damit Besucher es echt ausprobieren können (ohne + und Leerzeichen)
   // Pilotprogramm: Anzahl Plätze und wie viele schon vergeben sind (erscheint auf Startseite und pilot.html)
   PILOT_PLAETZE: 3,
   PILOT_VERGEBEN: 0,
@@ -764,7 +764,7 @@ if (location.hash.length > 1) {
 
 // WhatsApp-Knöpfe (Beispielseite und Handy auf der Startseite) öffnen direkt einen Chat
 $$("#whatsapp-btn, [data-whatsapp]").forEach((btn) => {
-  const text = "Hallo, ich interessiere mich für die Lehrstelle als Zimmermann/Zimmerin.";
+  const text = "Hallo Lehrwerk, ich habe auf eurer Beispielseite den WhatsApp-Knopf ausprobiert.";
   btn.href = `https://wa.me/${CONFIG.WHATSAPP_NUMMER}?text=${encodeURIComponent(text)}`;
   btn.target = "_blank";
   btn.rel = "noopener";
