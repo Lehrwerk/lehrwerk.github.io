@@ -3803,3 +3803,68 @@ a.beispiel:hover {
     gap: 18px;
   }
 }
+
+/* ===== Gründungspartner (pilot.html) ===== */
+.gruender {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 48px;
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 56px;
+}
+
+.gruender h2 {
+  margin-top: 0;
+}
+
+.gruender__text {
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+.gruender__preise {
+  background: var(--bg-alt);
+  border-radius: var(--radius);
+  padding: 28px;
+}
+
+.gruender__titel {
+  margin: 0 0 12px;
+  font-family: var(--font-head);
+  font-weight: 700;
+}
+
+.gruender__zeile {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.gruender__zeile s {
+  color: var(--muted);
+  margin-right: 6px;
+}
+
+.gruender__zeile strong {
+  color: var(--accent-dark);
+  font-size: 1.15rem;
+}
+
+.gruender__preise .small {
+  margin: 16px 0 0;
+}
+
+@media (max-width: 860px) {
+  .gruender {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 28px 22px;
+    border-radius: 18px;
+  }
+}
