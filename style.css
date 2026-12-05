@@ -4459,6 +4459,41 @@ select {
   border-color: var(--line-strong);
 }
 
+/* Versand ohne Server: Kasten mit E-Mail- und WhatsApp-Knopf (hell und dunkel lesbar) */
+.form__status.versand {
+  display: grid;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 16px 18px;
+  background: #fff7ef;
+  border: 1px solid #f6cfa4;
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  color: var(--text) !important;
+  font-weight: 400;
+}
+
+.form__status.versand strong {
+  color: var(--text);
+}
+
+.versand__knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.versand__knoepfe .btn {
+  width: auto;
+  color: var(--text);
+}
+
+.form__status.versand small,
+.form__status.versand a:not(.btn) {
+  color: var(--muted);
+}
+
 /* =====================================================================
    MISCHUNG: Werkstatt-Charakter, aber weichere Formen
    ===================================================================== */

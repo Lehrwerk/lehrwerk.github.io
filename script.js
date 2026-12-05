@@ -2,7 +2,7 @@
 //  EINSTELLUNGEN – hier eure echten Daten eintragen (siehe ANLEITUNG.md)
 // =====================================================================
 const CONFIG = {
-  // URL der Google-Apps-Script-Web-App. Leer = Demo-Modus (nichts wird verschickt).
+  // URL der Google-Apps-Script-Web-App. Leer = Formulare öffnen eine fertige E-Mail/WhatsApp an KONTAKT_EMAIL.
   SCRIPT_URL: "",
   WHATSAPP_NUMMER: "41788913141", // Beispiel-Knöpfe gehen an Lehrwerk, damit Besucher es echt ausprobieren können (ohne + und Leerzeichen)
   // Pilotprogramm: Anzahl Plätze und wie viele schon vergeben sind (erscheint auf Startseite und pilot.html)
@@ -20,8 +20,11 @@ const CONFIG = {
   },
 };
 
+// Solange SCRIPT_URL leer ist, gibt es keinen eigenen Server. Dann öffnen die Formulare
+// eine fertig ausgefüllte E-Mail oder WhatsApp-Nachricht an diese Adresse (siehe versandKnoepfe).
+const KONTAKT_EMAIL = "silvan.weitz@gmail.com";
 const DEMO = !CONFIG.SCRIPT_URL;
-if (DEMO) console.info("Lehrwerk läuft im Demo-Modus – es wird nichts verschickt.");
+if (DEMO) console.info("Lehrwerk: kein Server eingerichtet – Formulare senden per E-Mail/WhatsApp.");
 
 // =====================================================================
 //  Allgemeine Helfer
@@ -30,12 +33,11 @@ const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 const warte = (ms) => new Promise((r) => setTimeout(r, ms));
 
-/** Schickt Daten an die Automatisierung (oder tut im Demo-Modus nur so). */
+/** Schickt Daten an die Automatisierung. Ohne Server: Versand läuft über versandKnoepfe(). */
 async function senden(daten) {
   if (DEMO) {
-    console.info("Demo – würde senden:", daten);
-    await warte(700);
-    return { ok: true, demo: true, person: "Silvan", meet: daten.format === "video" ? "https://meet.google.com/demo-link" : "" };
+    await warte(200);
+    return { ok: true, manuell: true };
   }
   const res = await fetch(CONFIG.SCRIPT_URL, { method: "POST", body: JSON.stringify(daten) });
   return res.json();
@@ -63,6 +65,46 @@ function pruefeFormular(form) {
 function zeigeStatus(el, text, art) {
   el.textContent = text;
   el.className = "form__status " + (art || "");
+}
+
+// ---- Versand ohne Server: fertige Nachricht per E-Mail oder WhatsApp ----
+const FELDNAMEN = {
+  name: "Name", betrieb: "Betrieb", beruf: "Offene Lehrstelle", kontakt: "Kontakt", email: "E-Mail",
+  telefon: "Telefon", nachricht: "Nachricht", termin: "Wunschtermin", format: "Gesprächsart", thema: "Thema",
+  kontaktperson: "Kontaktperson", berufe: "Berufe", lehrbeginn: "Lehrbeginn", lernende: "Lernende",
+  schnuppertage: "Schnuppertage", drehtermin: "Wunsch Drehtag", besonderheiten: "Besonderheiten",
+  whatsapp: "WhatsApp", einverstaendnis: "Einverständnis", kunde: "Kunde",
+  punkte: "Punkte (von 100)", stufe: "Stufe", bereiche: "Bereiche", hebel: "Wichtigste Hebel",
+};
+const NICHT_SENDEN = ["type", "website", "slot", "max", "tipps", "antworten"];
+
+function nachrichtText(titel, daten) {
+  const zeilen = [titel, ""];
+  Object.entries(daten).forEach(([k, v]) => {
+    if (NICHT_SENDEN.includes(k) || v === undefined || v === null || v === "") return;
+    const wert = Array.isArray(v) ? "\n  - " + v.join("\n  - ") : String(v);
+    zeilen.push(`${FELDNAMEN[k] || k}: ${wert}`);
+  });
+  zeilen.push("", "(gesendet über lehrwerk.github.io)");
+  return zeilen.join("\n");
+}
+
+const htmlSicher = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+/** Zeigt zwei Knöpfe, die eine fertige Nachricht an Lehrwerk öffnen. */
+function versandKnoepfe(el, { betreff, text, hinweis, an = KONTAKT_EMAIL, cc = "" }) {
+  const mail = `mailto:${an}?${cc ? "cc=" + encodeURIComponent(cc) + "&" : ""}subject=${encodeURIComponent(betreff)}&body=${encodeURIComponent(text.replace(/\n/g, "\r\n"))}`;
+  const wa = `https://wa.me/${CONFIG.WHATSAPP_NUMMER}?text=${encodeURIComponent(text)}`;
+  el.className = "form__status versand";
+  el.innerHTML = `
+    <strong>Fast geschafft: noch ein Klick.</strong>
+    <span>${htmlSicher(hinweis)}</span>
+    <span class="versand__knoepfe">
+      <a class="btn btn--small" href="${mail}">✉ Per E-Mail senden</a>
+      <a class="btn btn--small btn--whatsapp" href="${wa}" target="_blank" rel="noopener">Per WhatsApp senden</a>
+    </span>
+    <small>Oder ruft direkt an: <a href="tel:+41788913141">+41 78 891 31 41</a></small>`;
+  el.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
 /** Standard-Ablauf für Formulare: prüfen → senden → Erfolg anzeigen */
@@ -120,7 +162,6 @@ async function ladeTermine() {
     const tag = new Date(jetzt);
     tag.setDate(jetzt.getDate() + i);
     (CONFIG.ZEITEN[tag.getDay()] || []).forEach((zeit, j) => {
-      if ((i + j) % 3 === 0) return; // ein paar Termine als "schon vergeben" simulieren
       const [h, m] = zeit.split(":");
       const s = new Date(tag);
       s.setHours(+h, +m, 0, 0);
@@ -273,6 +314,14 @@ $$("#contact-form, #pilot-form").forEach((contactForm) => {
     typ: "anfrage",
     fehlerText: "Bitte Name, Betrieb und Kontakt ausfüllen.",
     erfolg: (a, d, status) => {
+      if (a.manuell) {
+        const pilot = contactForm.id === "pilot-form";
+        return versandKnoepfe(status, {
+          betreff: (pilot ? "Pilotplatz-Anfrage: " : "Anfrage: ") + d.betrieb,
+          text: nachrichtText(pilot ? "Anfrage für einen Pilotplatz" : "Anfrage über die Website", d),
+          hinweis: "Wählt, wie eure Anfrage zu uns kommt. Die Nachricht ist schon ausgefüllt, ihr müsst sie nur noch absenden. Wir melden uns innert zwei Arbeitstagen.",
+        });
+      }
       zeigeStatus(status, "Danke! Ihr bekommt gleich eine Bestätigung. Wir melden uns innert zwei Arbeitstagen.", "ok");
       contactForm.reset();
     },
@@ -302,6 +351,14 @@ if (buchung) {
   const liste = $("#slot-list");
   const form = $("#booking-form");
   const auswahlText = $("#slot-auswahl");
+  if (DEMO) {
+    // Ohne Server: Zeiten sind Vorschläge, die wir persönlich bestätigen
+    $("button[type=submit]", form).textContent = "Terminwunsch senden";
+    const hinweis = document.createElement("p");
+    hinweis.className = "small";
+    hinweis.textContent = "Wählt einen Wunschtermin. Wir bestätigen ihn innert 24 Stunden persönlich.";
+    liste.before(hinweis);
+  }
 
   ladeTermine()
     .then((slots) => {
@@ -346,8 +403,16 @@ if (buchung) {
     typ: "gespraech",
     fehlerText: "Bitte Name, Betrieb und eine gültige E-Mail ausfüllen.",
     extra: () => ({ slot: gewaehlt ? gewaehlt.toISOString() : "", format: ($("input[name=format]:checked") || {}).value }),
-    erfolg: (antwort, d) => {
+    erfolg: (antwort, d, status) => {
       const formatText = { video: "Video-Call (Google Meet)", telefon: "Telefon", vorort: "Vor Ort bei euch" }[d.format];
+      if (antwort.manuell) {
+        const wann = `${datumLang(gewaehlt)}, ${uhrzeit(gewaehlt)} Uhr`;
+        return versandKnoepfe(status, {
+          betreff: `Terminwunsch ${wann}: ${d.betrieb}`,
+          text: nachrichtText("Terminwunsch für ein 20-Minuten-Gespräch", Object.assign({}, d, { termin: wann, format: formatText })),
+          hinweis: `Schickt uns euren Wunschtermin (${wann}). Wir bestätigen ihn innert 24 Stunden per E-Mail, mit Kalender-Einladung.`,
+        });
+      }
       $("#bestaetigung-wann").textContent = `${datumLang(gewaehlt)}, ${uhrzeit(gewaehlt)} Uhr`;
       $("#bestaetigung-format").textContent = formatText;
       $("#bestaetigung-person").textContent = antwort.person || "Silvan";
@@ -671,6 +736,16 @@ if (quiz) {
     fehlerText: "Bitte eine gültige E-Mail angeben.",
     extra: () => ergebnis,
     erfolg: (a, d, status) => {
+      if (a.manuell) {
+        // Ergebnis geht als E-Mail an euch selbst, Lehrwerk in Kopie
+        return versandKnoepfe(status, {
+          an: d.email,
+          cc: KONTAKT_EMAIL,
+          betreff: `Lehrstellen-Check: ${d.punkte}/100 – ${d.betrieb || d.name || "euer Betrieb"}`,
+          text: nachrichtText("Ergebnis Lehrstellen-Check", Object.assign({}, d, { email: "", hebel: d.tipps })),
+          hinweis: "Die E-Mail mit eurem Ergebnis ist fertig vorbereitet (an euch, Lehrwerk in Kopie). Einfach absenden.",
+        });
+      }
       zeigeStatus(status, "Ist unterwegs! Schaut in euer Postfach.", "ok");
       checkForm.reset();
     },
@@ -694,7 +769,14 @@ if (startForm) {
   verbindeFormular(startForm, {
     typ: "onboarding",
     fehlerText: "Bitte alle Pflichtfelder (*) ausfüllen.",
-    erfolg: () => {
+    erfolg: (a, d) => {
+      if (a.manuell) {
+        return versandKnoepfe($(".form__status", startForm), {
+          betreff: "Start-Fragebogen: " + d.betrieb,
+          text: nachrichtText("Start-Fragebogen", d),
+          hinweis: "Eure Antworten sind fertig vorbereitet. Schickt sie uns per E-Mail, dann melden wir uns mit dem Drehtermin.",
+        });
+      }
       startForm.hidden = true;
       $("#start-fertig").hidden = false;
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -745,6 +827,9 @@ if (applyForm) {
       terminDatum: schnupperTag ? schnupperTag.toISOString() : "",
     }),
     erfolg: (a, d, status) => {
+      if (a.manuell) {
+        return zeigeStatus(status, "Beispielseite: Auf einer echten Lehrstellenseite käme deine Bewerbung jetzt direkt beim Betrieb an. Hier wurde nichts gesendet.", "ok");
+      }
       zeigeStatus(status, d.termin
         ? `Danke! Wir rufen dich an, um den Schnuppertag (${d.termin}) zu bestätigen.`
         : "Danke! Wir rufen dich in den nächsten Tagen an.", "ok");
