@@ -24,7 +24,6 @@ const CONFIG = {
   KALENDER_ID: "primary", // "primary" = euer Haupt-Kalender
   TEAM: [
     { name: "Silvan", email: "silvan.weitz@gmail.com" },
-    { name: "Jan", email: "silvan.weitz@gmail.com" }, // vorerst auch an Silvans Adresse
   ],
   GESPRAECH_MINUTEN: 20,
   PUFFER_MINUTEN: 10,
@@ -205,7 +204,7 @@ function neuesGespraech(d) {
   }
 }
 
-/** Gespräche abwechselnd an Silvan und Jan verteilen */
+/** Gespräche an das Team verteilen (aktuell nur Silvan) */
 function naechstePerson() {
   const props = PropertiesService.getScriptProperties();
   const n = Number(props.getProperty("rr") || 0);

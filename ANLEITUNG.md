@@ -20,7 +20,7 @@
 Betrieb bucht Termin auf termin.html
   → Termin im Google Kalender, mit Google-Meet-Link
   → Einladung + Bestätigungsmail an den Betrieb
-  → Mail an Silvan ODER Jan (abwechselnd verteilt)
+  → Mail an Silvan
   → Zeile im Google Sheet «Gespraeche»
 24 h vorher   → Erinnerungsmail
 3 h danach    → Danke-Mail mit Frage nach Pilot + Bitte um Empfehlung

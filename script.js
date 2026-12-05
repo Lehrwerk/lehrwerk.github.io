@@ -350,7 +350,7 @@ if (buchung) {
       const formatText = { video: "Video-Call (Google Meet)", telefon: "Telefon", vorort: "Vor Ort bei euch" }[d.format];
       $("#bestaetigung-wann").textContent = `${datumLang(gewaehlt)}, ${uhrzeit(gewaehlt)} Uhr`;
       $("#bestaetigung-format").textContent = formatText;
-      $("#bestaetigung-person").textContent = antwort.person || "Silvan oder Jan";
+      $("#bestaetigung-person").textContent = antwort.person || "Silvan";
       $("#bestaetigung-email").textContent = d.email;
       $("#ics-link").href = icsLink(gewaehlt, CONFIG.GESPRAECH_MINUTEN, "Kennenlernen mit Lehrwerk",
         `Gespräch über eure Lehrstelle (${formatText}).` + (antwort.meet ? `\nLink: ${antwort.meet}` : ""));
