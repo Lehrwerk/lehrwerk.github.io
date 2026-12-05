@@ -67,34 +67,97 @@ function zeigeStatus(el, text, art) {
   el.className = "form__status " + (art || "");
 }
 
-// ---- Versand ohne Server: fertige Nachricht per E-Mail oder WhatsApp ----
-const FELDNAMEN = {
-  name: "Name", betrieb: "Betrieb", beruf: "Offene Lehrstelle", kontakt: "Kontakt", email: "E-Mail",
-  telefon: "Telefon", nachricht: "Nachricht", termin: "Wunschtermin", format: "Gesprächsart", thema: "Thema",
-  kontaktperson: "Kontaktperson", berufe: "Berufe", lehrbeginn: "Lehrbeginn", lernende: "Lernende",
-  schnuppertage: "Schnuppertage", drehtermin: "Wunsch Drehtag", besonderheiten: "Besonderheiten",
-  whatsapp: "WhatsApp", einverstaendnis: "Einverständnis", kunde: "Kunde",
-  punkte: "Punkte (von 100)", stufe: "Stufe", bereiche: "Bereiche", hebel: "Wichtigste Hebel",
-};
-const NICHT_SENDEN = ["type", "website", "slot", "max", "tipps", "antworten"];
+// ---- Versand ohne Server: fertig gestaltete Nachricht per E-Mail oder WhatsApp ----
+// mailto-E-Mails können nur reinen Text enthalten. Darum: klare Abschnitte, Linien,
+// ausgerichtete Angaben. WhatsApp bekommt dieselbe Nachricht mit *fetten* Überschriften.
+const LINIE = "──────────────────────────────";
 
-function nachrichtText(titel, daten) {
-  const zeilen = [titel, ""];
-  Object.entries(daten).forEach(([k, v]) => {
-    if (NICHT_SENDEN.includes(k) || v === undefined || v === null || v === "") return;
-    const wert = Array.isArray(v) ? "\n  - " + v.join("\n  - ") : String(v);
-    zeilen.push(`${FELDNAMEN[k] || k}: ${wert}`);
-  });
-  zeilen.push("", "(gesendet über lehrwerk.github.io)");
-  return zeilen.join("\n");
+/** Ein Abschnitt mit Überschrift und ausgerichteten Angaben (leere Angaben fallen weg). */
+function abschnitt(titel, paare, wa) {
+  const zeilen = paare.filter(([, v]) => v !== undefined && v !== null && String(v).trim() !== "");
+  if (!zeilen.length) return "";
+  const breite = Math.max(...zeilen.map(([l]) => l.length)) + 2;
+  const kopf = wa ? `*${titel}*` : `${titel.toUpperCase()}\n${LINIE}`;
+  return kopf + "\n" + zeilen.map(([l, v]) => (wa ? `${l}: ${v}` : (l + ":").padEnd(breite) + v)).join("\n");
+}
+
+/** Ein Abschnitt mit freiem Text (z. B. die Nachricht des Betriebs). */
+const textAbschnitt = (titel, text, wa) =>
+  text && text.trim() ? (wa ? `*${titel}*` : `${titel.toUpperCase()}\n${LINIE}`) + "\n" + text.trim() : "";
+
+const balken = (p) => "▰".repeat(Math.round(p / 10)) + "▱".repeat(10 - Math.round(p / 10));
+
+/** Baut Betreff, E-Mail-Text und WhatsApp-Text für ein Formular. */
+function nachricht(art, d) {
+  const teile = (wa) => {
+    const B = (titel, paare) => abschnitt(titel, paare, wa);
+    const gruss = ["Freundliche Grüsse", d.name || d.kontaktperson, d.betrieb, d.telefon || d.kontakt, d.email].filter(Boolean).join("\n");
+    const fuss = wa ? "_Gesendet über lehrwerk.github.io_" : `${LINIE}\nGesendet über das Formular auf lehrwerk.github.io`;
+    const angaben = B("Unsere Angaben", [
+      ["Betrieb", d.betrieb], ["Ansprechperson", d.name], ["Offene Lehrstelle", d.beruf],
+      ["E-Mail", d.email], ["Telefon", d.telefon], ["Erreichbar unter", d.kontakt],
+    ]);
+
+    if (art === "anfrage") return ["Guten Tag Silvan",
+      "Wir haben uns eure Website angeschaut und möchten gerne mehr über Lehrwerk erfahren." +
+        (d.beruf ? ` Es geht um unsere Lehrstelle als ${d.beruf}.` : ""),
+      textAbschnitt("Unsere Nachricht", d.nachricht, wa),
+      angaben, "Wir freuen uns auf eure Rückmeldung.", gruss, fuss];
+
+    if (art === "pilot") return ["Guten Tag Silvan",
+      "Wir interessieren uns für einen Platz im Pilotprogramm 2027 und würden Lehrwerk gerne drei Monate kostenlos testen.",
+      angaben, B("Ausgangslage", [["Bewerbungen letztes Jahr", d.nachricht]]),
+      "Bitte meldet euch für ein kurzes Kennenlerngespräch.", gruss, fuss];
+
+    if (art === "termin") return ["Guten Tag Silvan",
+      "Wir möchten gerne ein kostenloses Kennenlerngespräch mit euch vereinbaren.",
+      B("Terminwunsch", [["Wann", d.termin], ["Wie", d.format], ["Dauer", "ca. 20 Minuten"]]),
+      angaben, textAbschnitt("Das solltet ihr vorher wissen", d.nachricht, wa),
+      "Bitte bestätigt uns den Termin kurz per E-Mail. Danke!", gruss, fuss];
+
+    if (art === "check") {
+      const bereiche = (d.bereiche || []).map((b) => {
+        const [, name, p] = b.match(/^(.*): (\d+)/) || [, b, 0];
+        return [name, wa ? `${p}/100` : `${balken(+p)}  ${p}/100`];
+      });
+      const hebel = (d.tipps || []).map((t, i) => `${i + 1}. ${t.split(":")[0]}\n   ${t.split(":").slice(1).join(":").trim()}`).join("\n\n");
+      return [`Guten Tag${d.name ? " " + d.name : ""}`,
+        `Hier ist das Ergebnis eures Lehrstellen-Checks${d.betrieb ? " für " + d.betrieb : ""}.`,
+        B("Gesamtergebnis", [["Punkte", `${d.punkte} von 100`], ["Einschätzung", d.stufe]]),
+        B("Die vier Bereiche", bereiche),
+        textAbschnitt("Eure wichtigsten Hebel", hebel, wa),
+        "Fragen dazu? Wir zeigen euch in 20 Minuten, wie ihr die Punkte umsetzt:\nhttps://lehrwerk.github.io/termin.html · +41 78 891 31 41",
+        "Freundliche Grüsse\nSilvan Weitz, Lehrwerk", fuss];
+    }
+
+    if (art === "start") return ["Guten Tag Silvan",
+      "Hier sind unsere Angaben für den Start mit Lehrwerk.",
+      B("Betrieb", [["Betrieb", d.betrieb], ["Kontaktperson", d.kontaktperson], ["E-Mail", d.email],
+        ["Telefon", d.telefon], ["WhatsApp", d.whatsapp]]),
+      B("Lehrstelle", [["Berufe", d.berufe], ["Lehrbeginn", d.lehrbeginn], ["Schnuppertage", d.schnuppertage]]),
+      B("Drehtag", [["Wunschtermin", d.drehtermin], ["Lernende", d.lernende], ["Besonderheiten", d.besonderheiten]]),
+      d.einverstaendnis ? "Einverständnis: bestätigt" : "",
+      "Wir freuen uns auf den Start!", gruss, fuss];
+
+    return [JSON.stringify(d)];
+  };
+  const fertig = (wa) => teile(wa).filter(Boolean).join("\n\n");
+  const betreff = {
+    anfrage: `Anfrage von ${d.betrieb}`,
+    pilot: `Pilotplatz-Anfrage: ${d.betrieb}`,
+    termin: `Terminwunsch ${d.termin}: ${d.betrieb}`,
+    check: `Ergebnis Lehrstellen-Check: ${d.punkte}/100${d.betrieb ? " – " + d.betrieb : ""}`,
+    start: `Start-Fragebogen: ${d.betrieb}`,
+  }[art] || "Nachricht über lehrwerk.github.io";
+  return { betreff, text: fertig(false), wa: fertig(true) };
 }
 
 const htmlSicher = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 /** Zeigt zwei Knöpfe, die eine fertige Nachricht an Lehrwerk öffnen. */
-function versandKnoepfe(el, { betreff, text, hinweis, an = KONTAKT_EMAIL, cc = "" }) {
+function versandKnoepfe(el, { betreff, text, wa: waText, hinweis, an = KONTAKT_EMAIL, cc = "" }) {
   const mail = `mailto:${an}?${cc ? "cc=" + encodeURIComponent(cc) + "&" : ""}subject=${encodeURIComponent(betreff)}&body=${encodeURIComponent(text.replace(/\n/g, "\r\n"))}`;
-  const wa = `https://wa.me/${CONFIG.WHATSAPP_NUMMER}?text=${encodeURIComponent(text)}`;
+  const wa = `https://wa.me/${CONFIG.WHATSAPP_NUMMER}?text=${encodeURIComponent(waText || text)}`;
   el.className = "form__status versand";
   el.innerHTML = `
     <strong>Fast geschafft: noch ein Klick.</strong>
@@ -317,8 +380,7 @@ $$("#contact-form, #pilot-form").forEach((contactForm) => {
       if (a.manuell) {
         const pilot = contactForm.id === "pilot-form";
         return versandKnoepfe(status, {
-          betreff: (pilot ? "Pilotplatz-Anfrage: " : "Anfrage: ") + d.betrieb,
-          text: nachrichtText(pilot ? "Anfrage für einen Pilotplatz" : "Anfrage über die Website", d),
+          ...nachricht(pilot ? "pilot" : "anfrage", d),
           hinweis: "Wählt, wie eure Anfrage zu uns kommt. Die Nachricht ist schon ausgefüllt, ihr müsst sie nur noch absenden. Wir melden uns innert zwei Arbeitstagen.",
         });
       }
@@ -408,8 +470,7 @@ if (buchung) {
       if (antwort.manuell) {
         const wann = `${datumLang(gewaehlt)}, ${uhrzeit(gewaehlt)} Uhr`;
         return versandKnoepfe(status, {
-          betreff: `Terminwunsch ${wann}: ${d.betrieb}`,
-          text: nachrichtText("Terminwunsch für ein 20-Minuten-Gespräch", Object.assign({}, d, { termin: wann, format: formatText })),
+          ...nachricht("termin", Object.assign({}, d, { termin: wann, format: formatText })),
           hinweis: `Schickt uns euren Wunschtermin (${wann}). Wir bestätigen ihn innert 24 Stunden per E-Mail, mit Kalender-Einladung.`,
         });
       }
@@ -741,8 +802,7 @@ if (quiz) {
         return versandKnoepfe(status, {
           an: d.email,
           cc: KONTAKT_EMAIL,
-          betreff: `Lehrstellen-Check: ${d.punkte}/100 – ${d.betrieb || d.name || "euer Betrieb"}`,
-          text: nachrichtText("Ergebnis Lehrstellen-Check", Object.assign({}, d, { email: "", hebel: d.tipps })),
+          ...nachricht("check", d),
           hinweis: "Die E-Mail mit eurem Ergebnis ist fertig vorbereitet (an euch, Lehrwerk in Kopie). Einfach absenden.",
         });
       }
@@ -772,8 +832,7 @@ if (startForm) {
     erfolg: (a, d) => {
       if (a.manuell) {
         return versandKnoepfe($(".form__status", startForm), {
-          betreff: "Start-Fragebogen: " + d.betrieb,
-          text: nachrichtText("Start-Fragebogen", d),
+          ...nachricht("start", d),
           hinweis: "Eure Antworten sind fertig vorbereitet. Schickt sie uns per E-Mail, dann melden wir uns mit dem Drehtermin.",
         });
       }
