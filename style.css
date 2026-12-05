@@ -3942,3 +3942,596 @@ a.beispiel:hover {
     border-radius: 18px;
   }
 }
+
+/* =====================================================================
+   WERKSTATT-DESIGN
+   Handwerklich statt Startup: schmale, kräftige Überschriften,
+   Linien wie auf einem Bauplan, eckige Knöpfe, weniger Kärtchen.
+   Diese Ebene überschreibt die Grundstile oben.
+   ===================================================================== */
+:root {
+  --bg: #f5f2eb;
+  --bg-alt: #ebe6db;
+  --line: #d6cfc0;
+  --line-strong: #1d1f22;
+  --radius: 10px;
+  --font-head: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "Barlow", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+
+body {
+  font-size: 1.06rem;
+  line-height: 1.6;
+}
+
+/* Überschriften: schmal, kräftig, wie Beschriftung auf der Baustelle */
+h1,
+h2 {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  line-height: 0.98;
+}
+
+h1 {
+  font-size: clamp(2.6rem, 6.4vw, 4.9rem);
+  hyphens: manual;
+}
+
+h2 {
+  font-size: clamp(2rem, 4.4vw, 3.3rem);
+  max-width: 20ch;
+}
+
+h3 {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+/* Abschnitts-Beschriftung: nummeriert wie Positionen auf einem Plan */
+main {
+  counter-reset: abschnitt;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--text);
+  margin: 0 0 20px;
+}
+
+.eyebrow::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line-strong);
+  opacity: 0.25;
+}
+
+.section .eyebrow::before {
+  counter-increment: abschnitt;
+  content: counter(abschnitt, decimal-leading-zero);
+  color: var(--accent-dark);
+}
+
+.section--dark .eyebrow,
+.dark-panel .eyebrow {
+  color: #fff;
+}
+
+.section--dark .eyebrow::after,
+.dark-panel .eyebrow::after {
+  background: #fff;
+}
+
+.lead {
+  font-size: 1.2rem;
+  color: #43474d;
+}
+
+/* Abschnitte durch feine Linien trennen statt durch Karten */
+main > .section + .section,
+main > section + section.section {
+  border-top: 1px solid var(--line);
+}
+
+/* Knöpfe: eckig, ohne Hüpfen */
+.btn {
+  border-radius: var(--radius);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  padding: 14px 24px;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.btn:hover {
+  transform: none;
+}
+
+.btn--ghost {
+  border-width: 2px;
+}
+
+.btn--ghost:hover {
+  background: var(--text);
+  border-color: var(--text);
+  color: #fff;
+}
+
+.btn--small {
+  padding: 8px 14px;
+}
+
+.nav {
+  background: rgba(245, 242, 235, 0.94);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.nav__links a:not(.btn) {
+  color: var(--text);
+}
+
+.nav__links a:not(.btn):hover {
+  color: var(--accent-dark);
+}
+
+.nav__toggle {
+  border-radius: var(--radius);
+  border-color: var(--line-strong);
+  background: transparent;
+}
+
+.logo {
+  font-family: var(--font-head);
+  font-size: 1.6rem;
+  letter-spacing: 0.01em;
+}
+
+/* Hero mit feinem Planraster */
+.hero {
+  padding: 88px 0 72px;
+  background-image:
+    linear-gradient(rgba(29, 31, 34, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29, 31, 34, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: -1px -1px;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.hero .eyebrow {
+  background: var(--bg);
+  padding: 4px 0;
+}
+
+.hero .eyebrow::after {
+  display: none;
+}
+
+.phone {
+  transform: rotate(2deg);
+  box-shadow: 10px 10px 0 rgba(29, 31, 34, 0.12);
+}
+
+/* Zahlen: offen, mit Trennlinien, keine Box */
+.stats {
+  padding: 0;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.stats__grid,
+.stats .container.stats__grid {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.stat {
+  padding: 36px 32px 32px 0;
+}
+
+.stat + .stat {
+  border-left: 1px solid var(--line);
+  padding-left: 32px;
+}
+
+.stat .stat__num {
+  font-size: 3.4rem;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.stats .sources {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding-bottom: 16px;
+}
+
+/* Karten werden zu Spalten mit Linie oben */
+.cards {
+  gap: 40px 48px;
+  margin-top: 44px;
+}
+
+.card,
+.card:hover {
+  background: transparent;
+  border: 0;
+  border-top: 2px solid var(--line-strong);
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+  padding: 20px 0 0;
+}
+
+.card p {
+  color: #43474d;
+}
+
+.card__icon {
+  display: none;
+}
+
+.cards--3 {
+  counter-reset: karte;
+}
+
+.cards--3 .card::before,
+#reichweite .card::before {
+  counter-increment: karte;
+  content: counter(karte, upper-alpha) ".";
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent-dark);
+  margin-bottom: 10px;
+}
+
+#reichweite .cards {
+  counter-reset: karte;
+}
+
+.card__num {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--accent-dark);
+  margin-bottom: 10px;
+}
+
+/* Ablauf: Schritte mit kräftiger Linie */
+.steps li::before {
+  font-family: var(--font-mono);
+}
+
+/* Vergleichstabelle wie ein Datenblatt */
+.compare {
+  border-radius: 0;
+  background: transparent;
+  border-top: 2px solid var(--line-strong);
+  border-bottom: 2px solid var(--line-strong);
+}
+
+.compare th {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.compare__us {
+  background: rgba(242, 140, 40, 0.12);
+}
+
+/* Lehrstellen-Check: Band statt Verlaufsbox */
+.check-teaser {
+  background: var(--accent);
+  border: 0;
+  border-radius: var(--radius);
+  padding: 40px;
+}
+
+.check-teaser .eyebrow,
+.check-teaser p:last-child {
+  color: var(--text);
+}
+
+.check-teaser .eyebrow::before {
+  color: var(--text);
+}
+
+.check-teaser .btn {
+  background: var(--text);
+  border-color: var(--text);
+  color: #fff;
+}
+
+.check-teaser .btn:hover {
+  background: #000;
+  border-color: #000;
+}
+
+/* Wer wir sind */
+#team .about {
+  border-radius: var(--radius);
+  border-color: var(--line-strong);
+}
+
+.person__bild {
+  border-radius: var(--radius);
+}
+
+/* Pakete: eckig, kräftige Rahmen */
+.price,
+.price:hover {
+  border-radius: var(--radius);
+  transform: none;
+  box-shadow: none;
+}
+
+.price--hervor {
+  box-shadow: 8px 8px 0 var(--accent);
+}
+
+.price__badge {
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+.price__name {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.price__betrag {
+  font-size: 3rem;
+}
+
+.pilot-offer {
+  border-radius: var(--radius);
+}
+
+/* Nach der Buchung: nummerierte Schritte statt Emoji-Kreise */
+.journey {
+  counter-reset: schritt;
+  gap: 0;
+  border-top: 2px solid var(--line-strong);
+}
+
+.journey__step {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 20px 24px 0 0;
+}
+
+.journey__step + .journey__step {
+  border-left: 1px solid var(--line);
+  padding-left: 24px;
+}
+
+.journey__icon {
+  display: none;
+}
+
+.journey__step::before {
+  counter-increment: schritt;
+  content: "Schritt " counter(schritt);
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--accent-dark);
+  margin-bottom: 10px;
+}
+
+/* Dunkle Flächen und Formulare */
+.dark-panel {
+  border-radius: var(--radius);
+}
+
+input,
+textarea,
+select {
+  border-radius: var(--radius) !important;
+}
+
+.footer {
+  border-top: 1px solid var(--line-strong);
+}
+
+/* Brotkrumen-Knopf passend zum neuen Stil */
+.zurueck {
+  border-radius: var(--radius);
+  border-color: var(--line-strong);
+  background: transparent;
+}
+
+.zurueck:hover {
+  background: var(--text);
+  border-color: var(--text);
+  color: #fff;
+  box-shadow: none;
+}
+
+.zurueck:hover .zurueck__pfeil {
+  color: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .journey__step + .journey__step {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .journey__step {
+    border-top: 1px solid var(--line);
+    padding-bottom: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .stat,
+  .stat + .stat {
+    padding: 22px 0;
+    border-left: 0;
+  }
+
+  .hero {
+    padding: 56px 0 48px;
+  }
+
+  .check-teaser {
+    padding: 28px 22px;
+  }
+
+  .price--hervor {
+    box-shadow: 6px 6px 0 var(--accent);
+  }
+}
+
+/* Listen: schlichter Haken wie auf einer Abnahmeliste */
+.checklist li {
+  padding-left: 28px;
+}
+
+.checklist li::before {
+  width: 16px;
+  height: 16px;
+  top: 0.3em;
+  border-radius: 2px;
+  background: transparent;
+  border: 1.5px solid currentColor;
+  color: var(--accent-dark);
+  font-size: 0.72rem;
+}
+
+.dark-panel .checklist li::before,
+.section--dark .checklist li::before {
+  color: var(--accent);
+}
+
+.price {
+  border-color: var(--line-strong);
+}
+
+.price--hervor {
+  border-width: 2px;
+}
+
+/* Eckige Formen auch auf Unterseiten (Termin, Check, Pilot, Menü) */
+.drawer__close,
+.drawer__group a,
+.form input,
+.form textarea,
+.slot,
+.format span,
+.time,
+.chosen,
+.option,
+.bereich,
+.hebel__item,
+.antworten,
+.wert,
+.gruender,
+#team .about,
+.dark-panel,
+.pilot-offer {
+  border-radius: var(--radius);
+}
+
+.wert,
+.gruender {
+  box-shadow: none;
+  border-color: var(--line-strong);
+}
+
+/* =====================================================================
+   MISCHUNG: Werkstatt-Charakter, aber weichere Formen
+   ===================================================================== */
+.btn {
+  border-radius: 8px;
+}
+
+.btn--small,
+.nav__toggle,
+.zurueck,
+.price__badge {
+  border-radius: 8px;
+}
+
+.checklist li::before {
+  border-radius: 50%;
+  border-width: 1.5px;
+}
+
+/* Problem-Karten wieder als helle, runde Flächen (ohne Emoji) */
+.cards--3 .card,
+.cards--3 .card:hover {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  border-radius: 14px;
+  padding: 26px 26px 28px;
+}
+
+.cards--3 .card:hover {
+  box-shadow: 0 18px 36px -28px rgba(29, 31, 34, 0.45);
+}
+
+/* Pakete und Flächen: gerundet, Schatten weich statt hart */
+.price,
+.price:hover,
+.pilot-offer,
+.wert,
+.gruender,
+#team .about,
+.dark-panel,
+.check-teaser {
+  border-radius: 16px;
+}
+
+.price {
+  border-color: var(--line);
+}
+
+.price--hervor {
+  border: 2px solid var(--line-strong);
+  box-shadow: 0 22px 44px -26px rgba(217, 116, 26, 0.55);
+}
+
+#team .about {
+  border-color: var(--line);
+}
+
+.phone {
+  box-shadow: 0 26px 50px -20px rgba(29, 31, 34, 0.35);
+}
+
+.compare {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.person__bild {
+  border-radius: 50%;
+}
+
+@media (max-width: 640px) {
+  .price--hervor {
+    box-shadow: 0 18px 36px -24px rgba(217, 116, 26, 0.55);
+  }
+}
